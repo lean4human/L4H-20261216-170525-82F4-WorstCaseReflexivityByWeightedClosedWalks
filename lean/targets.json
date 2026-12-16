@@ -9,5 +9,39 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-170525-82F4-WorstCaseReflexivityByWeightedClosedWalks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5",
+      "source": {
+        "revision": "0137136d902426929a84d04aa40ef8570662e35a",
+        "path": "README.md",
+        "sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
+        "authors": [
+          "Esther M. Arkin",
+          "Sándor P. Fekete",
+          "Ferran Hurtado",
+          "Joseph S. B. Mitchell",
+          "Marc Noy",
+          "Vera Sacristán",
+          "Saurabh Sethia"
+        ],
+        "locator": "Problem 66, Statement, worst-case value",
+        "prior_credit": "Arkin and coauthors introduced reflexivity. TOPP asks for its worst value. The weighted walk formula is proposed here to evaluate each order."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$.",
+          "title": "Exact worst-case reflexivity of planar point sets by weighted walks",
+          "value": "A bounded integer grid and weighted matrix powers give a finite arithmetic expression at each order."
+        },
+        "zh": {
+          "statement": "证明对每个 $n\\ge 3$，任意这样的点集都能作出至多有 $F(n)$ 个反角顶点的简单多边形，且某个点集至少需要 $F(n)$ 个反角顶点。",
+          "title": "用带权游走计算平面点集最坏情形的最小反角数",
+          "value": "在有界整数格上用带权矩阵乘幂，给出每个点数对应的有限算术表达式。"
+        }
+      }
+    }
+  }
 }
