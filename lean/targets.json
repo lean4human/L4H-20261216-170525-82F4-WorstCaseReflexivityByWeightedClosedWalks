@@ -12,24 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5",
-      "source": {
-        "revision": "0137136d902426929a84d04aa40ef8570662e35a",
-        "path": "README.md",
-        "sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
-        "authors": [
-          "Esther M. Arkin",
-          "Sándor P. Fekete",
-          "Ferran Hurtado",
-          "Joseph S. B. Mitchell",
-          "Marc Noy",
-          "Vera Sacristán",
-          "Saurabh Sethia"
-        ],
-        "locator": "Problem 66, Statement, worst-case value",
-        "prior_credit": "Arkin and coauthors introduced reflexivity. TOPP asks for its worst value. The weighted walk formula is proposed here to evaluate each order."
-      },
       "reading": {
         "en": {
           "statement": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$.",
@@ -41,7 +23,49 @@
           "title": "用带权游走计算平面点集最坏情形的最小反角数",
           "value": "在有界整数格上用带权矩阵乘幂，给出每个点数对应的有限算术表达式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At three points the minimum is zero. The successor wraps around, so both turns incident to the closing edge are counted. General position rules out contacts of a vertex with a nonincident edge.",
+        "correspondence": {
+          "conclusion": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$.",
+          "correspondence": "Rotate, relabel and scale so every required signed determinant and leftmost gap exceeds one. Apply Basu and Roy, Theorem 4, to these polynomials minus one. For m twice n, degree two, bit size two and at most m cubed tests, D is at most 6m, N at most six to the m, both rho terms at most the cube of 12m, and double-prime tau at most N times the fourth power of 12m. The binary log of the radius is at most N squared times the fifth power of 12m, below two to the power 40m. Round coordinates down in units of one over 64R. Each difference changes by at most one unit, hence the determinant by at most eight R units plus two squared units, below one. Rescale and translate into the stated grid. Turns, crossings and the extreme label persist.",
+          "definitions": "A permutation gives the polygon in cyclic order. Disjoint open edges suffice by general position. The signed area has the sign of the orientation. A turn of opposite sign is reflex. Reversing the order reverses both signs. An upper bound gives one admissible order for every placement. A lower bound exhibits a placement with an admissible order and tests all admissible orders on it.",
+          "hypotheses": "Let $S$ consist of $n\\ge 3$ distinct points of the real plane with no three collinear. A polygonalization is a simple closed polygon visiting each point exactly once and no others as vertices. A reflex vertex has interior angle greater than $\\pi$. Let $\\rho(S)$ minimize the number of reflex vertices over these polygons and $\\rho(n)$ maximize this minimum over all such sets. Set $R=2^{2^{80n}}$, $w=128R^2$ and $b=(w+1)^{2n}+2^{n^2}n^n+1$. Sum over all labeled placements $p$ in the integer square $[0,w]^2$ in general position with label zero uniquely leftmost. For each simple noncrossing graph $g$ on these labels use both orientations of each edge. For every label subset $A$ index $M_A$ by ordered label pairs. Only steps $(i,j)\\to(j,h)$ along arcs of $g$ with $i\\ne h$ and $j\\in A$ can be nonzero. Left turns weigh $b^2$. Right turns weigh one except at label zero, where they weigh zero. Put $Z(p)=\\left|\\sum_g\\sum_A(-1)^{n-|A|}\\operatorname{tr}(M_A^n)\\right|$ and $F(n)=\\left\\lfloor\\log_{b^2}\\left(\\sum_p\\left\\lfloor b^{2n+1}/Z(p)\\right\\rfloor\\right)\\right\\rfloor$.",
+          "reviewer": "site-review-fPfLcV8WIm6xuKSzfEd4zt7ktD_lx5Afgxdhcg6BY_A",
+          "scope": "Trace expands into closed walks. The alternating sum over sets containing all visited labels cancels unless every label occurs. In exactly n steps this forces one visit per label. Every noncrossing tour lies in a plane graph, for instance its own edges. Opposite strict signs on both sides test crossings of disjoint edges. A generic rotation and relabeling put vertex zero strictly leftmost. It must be convex, so its required left turn selects the counterclockwise traversal. For a placement with minimum r, the largest term has exponent twice the difference between n and r. A radial tour exists. Fewer than b terms survive even with graph multiplicities, since there are at most two to the power n squared arc sets and n to the power n rooted words per graph. Thus Z lies between that largest term and b times that term. The integer quotient lies between b to the power 2r and b to the power 2r+1, inclusive. Fewer than b placements contribute. If the worst minimum is m, the sum is at least b to the power 2m and strictly below b to the power 2m+2. This extracts m directly.",
+          "source_statement": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$."
+        },
+        "dependencies": "The source uses real points and open segments. The proposed formula uses only a bounded integer grid, signs, matrix powers, sums, natural division and an integer logarithm.",
+        "domains": "Finite sets of at least three points in the real plane, with injective labels and nonzero determinants for all distinct triples.",
+        "evidence": {
+          "audit_sha256": "d956142026b11aa889cb14ebb179dabc491a9b040aeae4056c06f8024a18050f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad09dcff4f8132588da9e024d08e49f1220a04c5ed36ce13ed5719165afde82e"
+        },
+        "nonvacuity": "Distinct points on a parabola give examples at every size. Radial order about a generic interior point gives a simple polygon since the successive angular gaps are below a half turn.",
+        "preparer": "site-publication-0137136d902426929a84d04aa40ef8570662e35a",
+        "reviewer": "site-review-fPfLcV8WIm6xuKSzfEd4zt7ktD_lx5Afgxdhcg6BY_A",
+        "source_sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
+        "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5"
+      },
+      "source": {
+        "authors": [
+          "Esther M. Arkin",
+          "Sándor P. Fekete",
+          "Ferran Hurtado",
+          "Joseph S. B. Mitchell",
+          "Marc Noy",
+          "Vera Sacristán",
+          "Saurabh Sethia"
+        ],
+        "locator": "Problem 66, Statement, worst-case value",
+        "path": "README.md",
+        "prior_credit": "Arkin and coauthors introduced reflexivity. TOPP asks for its worst value. The weighted walk formula is proposed here to evaluate each order.",
+        "revision": "0137136d902426929a84d04aa40ef8570662e35a",
+        "sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d"
+      },
+      "state": "ready",
+      "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5"
     }
   }
 }
