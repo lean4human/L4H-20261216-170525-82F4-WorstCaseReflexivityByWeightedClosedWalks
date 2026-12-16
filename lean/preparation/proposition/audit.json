@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "三个点时排除共线退化，所余三角形可行。",
+      "clause": "general",
+      "conclusion": "讨论的对象恰为无三点共线的有限点集。",
+      "definitions": "坐标取实数对，转向是两条向量的行列式。",
+      "dependencies": "会议版第一页明确给出至少三点和一般位置。",
+      "hypotheses": "索引互异时行列式非零且点列映射单射。",
+      "nonvacuity": "抛物线上横坐标互异的有限点可作任意规模实例。",
+      "quantifiers": "对每个至少为三的整数遍历实平面点列。",
+      "scope_and_credit": "整数格只用于候选算式，外层仍在实平面取值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "邻边在端点处相交不违反开线段不交条件。",
+      "clause": "simple",
+      "conclusion": "只有无交叉且不自触的简单闭合折线可计数。",
+      "definitions": "循环后继连接末尾和首项，用开线段检查内部。",
+      "dependencies": "不含第三个共线点保证检查开边足够。",
+      "hypotheses": "单射和一般位置排除顶点落在另一边内部。",
+      "nonvacuity": "凸位置上的边界巡回通过全部不交条件。",
+      "quantifiers": "一条闭合排列要逐对检查不同起始指标的边。",
+      "scope_and_credit": "对应原文简单多边形定义，未把自交巡回计入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "循环移位会重复表示同一巡回且不改变极值。",
+      "clause": "vertices",
+      "conclusion": "顶点集合完全等于输入，无外加辅助点。",
+      "definitions": "对点列复合双射得到恰含每个标签一次的巡回。",
+      "dependencies": "后继按点数取余，最后一条边也受约束。",
+      "hypotheses": "点列单射保证标签不同也代表不同的点。",
+      "nonvacuity": "有限标签上的恒等映射提供一个候选次序。",
+      "quantifiers": "排列的域和值域都是全部有限标签。",
+      "scope_and_credit": "顶点限制符合原文对整个集合做多边形化的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "翻转次序会同时改变两个符号，反角总数保持。",
+      "clause": "minimum",
+      "conclusion": "找到一个满足上界的排列即可控制该组最小值。",
+      "definitions": "转向与有向双面积乘积为负恰好检测内角超过平角。",
+      "dependencies": "一般位置排除了转角等于平角的歧义。",
+      "hypotheses": "简单多边形围成正面积，方向可由面积符号恢复。",
+      "nonvacuity": "三角形三个转向同号，所以该计数为零。",
+      "quantifiers": "每个点列可选不同的简单排列满足指定上界。",
+      "scope_and_credit": "目标只计反角顶点，不涉及其他凸划分指标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "某些点列能画凸多边形不代表最大值为零。",
+      "clause": "maximum",
+      "conclusion": "这组点的最小反角数至少是算式给出的整数。",
+      "definitions": "下界要求该排列集非空且每个成员都达到阈值。",
+      "dependencies": "与同一阈值的全称上界合用即得到最大值。",
+      "hypotheses": "同一组一般位置点用于非空见证和全称量词。",
+      "nonvacuity": "下界见证中显式提供简单排列，排除空域真值。",
+      "quantifiers": "每个点数选一组见证，随后约束其所有简单排列。",
+      "scope_and_credit": "所求是最坏放置，不能仅用特定顺序作下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三点时所有可行巡回无反角，最高次项来自三次左转。",
+      "clause": "value",
+      "conclusion": "先对逐组权重取倒数整除再求和，最后取平方基数对数。",
+      "definitions": "迹的容斥强制经过全体标签，左转贡献基数平方。",
+      "dependencies": "半代数半径界支撑格点尺度，矩阵求值和取整仍需证明。",
+      "hypotheses": "唯一最左点阻止逆向巡回，权重集中于凸角最多的次序。",
+      "nonvacuity": "一般位置可选最左点且存在简单巡回，双边约束可检验。",
+      "quantifiers": "对每个点数用同一个整数表达式同时给出两侧。",
+      "scope_and_credit": "来源清楚区分原问题和新提出的有限算式，没有把公式归给原作者。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad09dcff4f8132588da9e024d08e49f1220a04c5ed36ce13ed5719165afde82e",
+  "repository": "lean4human/L4H-20261216-170525-82F4-WorstCaseReflexivityByWeightedClosedWalks",
+  "reviewer_operation": "site-review-fPfLcV8WIm6xuKSzfEd4zt7ktD_lx5Afgxdhcg6BY_A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问题从每组点的最少反角数取全局最大。目标给定独立的有限整数表达式，对任意实点集要求上界，对某组实点集要求所有可行排列不能更低，且见证组本身存在简单排列。两方向约束同一个数。一般位置来自原问题的后续研究所用口径。",
+  "source_digest": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
+  "target_id": "proposition"
+}
