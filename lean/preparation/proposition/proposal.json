@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2D point set",
+      "id": "general",
+      "lean_fragment": "general66 p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple polygon",
+      "id": "simple",
+      "lean_fragment": "simple66 (p ∘ σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "vertex set",
+      "id": "vertices",
+      "lean_fragment": "Equiv.Perm (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "fewest number of reflex vertices",
+      "id": "minimum",
+      "lean_fragment": "reflex66 (p ∘ σ) ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum",
+      "id": "maximum",
+      "lean_fragment": "lower66 n (value66 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is",
+      "id": "value",
+      "lean_fragment": "upper66 n (value66 n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0137136d902426929a84d04aa40ef8570662e35a",
+  "reading": {
+    "en": {
+      "contribution": "A bounded integer grid and weighted matrix powers give a finite arithmetic expression at each order.",
+      "credit": "Arkin and coauthors introduced reflexivity. TOPP asks for its worst value. The weighted walk formula is proposed here to evaluate each order.",
+      "motivation": "The minimum depends on the placement. Reciprocal weights turn the worst placement into the leading digit of one sum.",
+      "statement": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$.",
+      "title": "Exact worst-case reflexivity of planar point sets by weighted walks"
+    },
+    "zh": {
+      "contribution": "在有界整数格上用带权矩阵乘幂，给出每个点数对应的有限算术表达式。",
+      "credit": "Arkin 等人引入点集最小反角数，TOPP 问其最坏值。这里提出用带权游走公式逐阶计算。",
+      "motivation": "反角数的最小值随点的位置变化。对带权和取倒数并放大后，最坏情形决定总和的最高位。",
+      "statement": "证明对每个 $n\\ge 3$，任意这样的点集都能作出至多有 $F(n)$ 个反角顶点的简单多边形，且某个点集至少需要 $F(n)$ 个反角顶点。",
+      "title": "用带权游走计算平面点集最坏情形的最小反角数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-170525-82F4-WorstCaseReflexivityByWeightedClosedWalks",
+  "review_scope": {
+    "boundary_cases": "At three points the minimum is zero. The successor wraps around, so both turns incident to the closing edge are counted. General position rules out contacts of a vertex with a nonincident edge.",
+    "correspondence": {
+      "conclusion": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$.",
+      "correspondence": "Rotate, relabel and scale so every required signed determinant and leftmost gap exceeds one. Apply Basu and Roy, Theorem 4, to these polynomials minus one. For m twice n, degree two, bit size two and at most m cubed tests, D is at most 6m, N at most six to the m, both rho terms at most the cube of 12m, and double-prime tau at most N times the fourth power of 12m. The binary log of the radius is at most N squared times the fifth power of 12m, below two to the power 40m. Round coordinates down in units of one over 64R. Each difference changes by at most one unit, hence the determinant by at most eight R units plus two squared units, below one. Rescale and translate into the stated grid. Turns, crossings and the extreme label persist.",
+      "definitions": "A permutation gives the polygon in cyclic order. Disjoint open edges suffice by general position. The signed area has the sign of the orientation. A turn of opposite sign is reflex. Reversing the order reverses both signs. An upper bound gives one admissible order for every placement. A lower bound exhibits a placement with an admissible order and tests all admissible orders on it.",
+      "hypotheses": "Let $S$ consist of $n\\ge 3$ distinct points of the real plane with no three collinear. A polygonalization is a simple closed polygon visiting each point exactly once and no others as vertices. A reflex vertex has interior angle greater than $\\pi$. Let $\\rho(S)$ minimize the number of reflex vertices over these polygons and $\\rho(n)$ maximize this minimum over all such sets. Set $R=2^{2^{80n}}$, $w=128R^2$ and $b=(w+1)^{2n}+2^{n^2}n^n+1$. Sum over all labeled placements $p$ in the integer square $[0,w]^2$ in general position with label zero uniquely leftmost. For each simple noncrossing graph $g$ on these labels use both orientations of each edge. For every label subset $A$ index $M_A$ by ordered label pairs. Only steps $(i,j)\\to(j,h)$ along arcs of $g$ with $i\\ne h$ and $j\\in A$ can be nonzero. Left turns weigh $b^2$. Right turns weigh one except at label zero, where they weigh zero. Put $Z(p)=\\left|\\sum_g\\sum_A(-1)^{n-|A|}\\operatorname{tr}(M_A^n)\\right|$ and $F(n)=\\left\\lfloor\\log_{b^2}\\left(\\sum_p\\left\\lfloor b^{2n+1}/Z(p)\\right\\rfloor\\right)\\right\\rfloor$.",
+      "reviewer": "site-review-fPfLcV8WIm6xuKSzfEd4zt7ktD_lx5Afgxdhcg6BY_A",
+      "scope": "Trace expands into closed walks. The alternating sum over sets containing all visited labels cancels unless every label occurs. In exactly n steps this forces one visit per label. Every noncrossing tour lies in a plane graph, for instance its own edges. Opposite strict signs on both sides test crossings of disjoint edges. A generic rotation and relabeling put vertex zero strictly leftmost. It must be convex, so its required left turn selects the counterclockwise traversal. For a placement with minimum r, the largest term has exponent twice the difference between n and r. A radial tour exists. Fewer than b terms survive even with graph multiplicities, since there are at most two to the power n squared arc sets and n to the power n rooted words per graph. Thus Z lies between that largest term and b times that term. The integer quotient lies between b to the power 2r and b to the power 2r+1, inclusive. Fewer than b placements contribute. If the worst minimum is m, the sum is at least b to the power 2m and strictly below b to the power 2m+2. This extracts m directly.",
+      "source_statement": "For every $n\\ge 3$, show that every such set admits a polygonalization with at most $F(n)$ reflex vertices and that some set requires at least $F(n)$."
+    },
+    "dependencies": "The source uses real points and open segments. The proposed formula uses only a bounded integer grid, signs, matrix powers, sums, natural division and an integer logarithm.",
+    "domains": "Finite sets of at least three points in the real plane, with injective labels and nonzero determinants for all distinct triples.",
+    "nonvacuity": "Distinct points on a parabola give examples at every size. Radial order about a generic interior point gives a simple polygon since the successive angular gaps are below a half turn.",
+    "preparer": "site-publication-0137136d902426929a84d04aa40ef8570662e35a",
+    "reviewer": "site-review-fPfLcV8WIm6xuKSzfEd4zt7ktD_lx5Afgxdhcg6BY_A",
+    "source_sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
+    "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther M. Arkin",
+      "Sándor P. Fekete",
+      "Ferran Hurtado",
+      "Joseph S. B. Mitchell",
+      "Marc Noy",
+      "Vera Sacristán",
+      "Saurabh Sethia"
+    ],
+    "locator": "Problem 66, Statement, worst-case value",
+    "path": "README.md",
+    "prior_credit": "Arkin and coauthors introduced reflexivity. TOPP asks for its worst value. The weighted walk formula is proposed here to evaluate each order.",
+    "revision": "0137136d902426929a84d04aa40ef8570662e35a",
+    "sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d"
+  },
+  "source_digest": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d",
+  "sources": {
+    "README.md": {
+      "sha256": "254367bc8fc032eef41e709bb85b899c650f44c203518180c50bc7317ca9a29d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Segment\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Nat.Log\n\nabbrev Pt66 := ℝ × ℝ\n\ndef turn66 (a b c : Pt66) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general66 {n : ℕ} (p : Fin n → Pt66) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → i ≠ k → j ≠ k → turn66 (p i) (p j) (p k) ≠ 0\n\ndef next66 {n : ℕ} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\ndef simple66 {n : ℕ} (q : Fin n → Pt66) : Prop :=\n  ∀ i j, i ≠ j → Disjoint (openSegment ℝ (q i) (q (next66 i)))\n    (openSegment ℝ (q j) (q (next66 j)))\n\nnoncomputable def twiceArea66 {n : ℕ} (q : Fin n → Pt66) : ℝ :=\n  ∑ i, turn66 (0,0) (q i) (q (next66 i))\n\nnoncomputable def reflex66 {n : ℕ} (q : Fin n → Pt66) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i =>\n    turn66 (q i) (q (next66 i)) (q (next66 (next66 i))) * twiceArea66 q < 0).card\n\ndef upper66 (n k : ℕ) : Prop :=\n  ∀ p : Fin n → Pt66, general66 p → ∃ σ : Equiv.Perm (Fin n),\n    simple66 (p ∘ σ) ∧ reflex66 (p ∘ σ) ≤ k\n\ndef lower66 (n k : ℕ) : Prop :=\n  ∃ p : Fin n → Pt66, general66 p ∧ ∃ σ : Equiv.Perm (Fin n),\n    simple66 (p ∘ σ) ∧ ∀ τ : Equiv.Perm (Fin n),\n      simple66 (p ∘ τ) → k ≤ reflex66 (p ∘ τ)\n\nabbrev Signs66 (n : ℕ) := Fin n → Fin n → Fin n → Bool\nabbrev Arc66 (n : ℕ) := Fin n × Fin n\n\nabbrev Grid66 (w : ℕ) := Fin (w + 1) × Fin (w + 1)\n\ndef orient66 {w : ℕ} (a b c : Grid66 w) : ℤ :=\n  ((b.1.val : ℤ) - a.1.val) * ((c.2.val : ℤ) - a.2.val) -\n    ((b.2.val : ℤ) - a.2.val) * ((c.1.val : ℤ) - a.1.val)\n\ndef valid66 {n w : ℕ} (p : Fin n → Grid66 w) : Bool :=\n  decide ((∀ i j, i.val = 0 → j.val ≠ 0 → (p i).1 < (p j).1) ∧\n    ∀ i j k, i ≠ j → i ≠ k → j ≠ k → orient66 (p i) (p j) (p k) ≠ 0)\n\ndef signs66 {n w : ℕ} (p : Fin n → Grid66 w) : Signs66 n :=\n  fun i j k => decide (0 < orient66 (p i) (p j) (p k))\n\ndef plane66 {n : ℕ} (s : Signs66 n) (g : Finset (Arc66 n)) : Bool :=\n  decide (∀ e : Arc66 n, e ∈ g → e.1 ≠ e.2 ∧ (e.2,e.1) ∈ g) &&\n  decide (∀ e f : Arc66 n, e ∉ g ∨ f ∉ g ∨ e.1 = f.1 ∨ e.1 = f.2 ∨\n    e.2 = f.1 ∨ e.2 = f.2 ∨ s e.1 e.2 f.1 = s e.1 e.2 f.2 ∨ s f.1 f.2 e.1 = s f.1 f.2 e.2)\n\ndef radix66 (n w : ℕ) : ℕ := (w+1)^(2*n) + 2^(n*n)*n^n + 1\n\ndef step66 {n : ℕ} (b : ℕ) (s : Signs66 n) (g : Finset (Arc66 n))\n    (A : Finset (Fin n)) : Matrix (Arc66 n) (Arc66 n) ℤ :=\n  Matrix.of fun e f =>\n    if e ∈ g ∧ f ∈ g ∧ e.2 = f.1 ∧ e.1 ≠ f.2 ∧ e.2 ∈ A then\n      if s e.1 e.2 f.2 then (b : ℤ)^2 else if e.2.val = 0 then 0 else 1\n    else 0\n\ndef total66 {n : ℕ} (b : ℕ) (s : Signs66 n) (g : Finset (Arc66 n)) : ℤ :=\n  ∑ A ∈ (Finset.univ : Finset (Fin n)).powerset,\n    (-1 : ℤ) ^ (n - A.card) * Matrix.trace ((step66 b s g A) ^ n)\n\ndef weight66 {n : ℕ} (b : ℕ) (s : Signs66 n) : ℕ :=\n  (∑ g : Finset (Arc66 n), if plane66 s g then total66 b s g else 0).natAbs\n\ndef scan66 (n w : ℕ) : ℕ :=\n  let b := radix66 n w\n  Nat.log (b^2) (∑ p : Fin n → Grid66 w,\n    if valid66 p then b^(2*n+1) / weight66 b (signs66 p) else 0)\n\ndef value66 (n : ℕ) : ℕ :=\n  let R := 2 ^ (2 ^ (80 * n))\n  scan66 n (128 * R^2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → upper66 n (value66 n) ∧ lower66 n (value66 n)",
+    "state": "preparing",
+    "target_digest": "c0920422906194760aa2e475ac4b25ba6ddbfcad19614936d1960122f423cda5"
+  },
+  "target_id": "proposition"
+}
